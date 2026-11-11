@@ -1,0 +1,121 @@
+.investment-form {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 auto;
+  padding: clamp(22px, 4vw, 36px);
+  background: #ffffff;
+  border: 1px solid #e3eaf3;
+  border-radius: 20px;
+  box-shadow: 0 12px 32px rgba(24, 48, 84, 0.07);
+  color: #172b4d;
+}
+
+.investment-form .form-control {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.investment-form p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.investment-form label {
+  color: #40536e;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+}
+
+.investment-form input[type="number"] {
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 11px 14px;
+  font-size: 16px;
+  color: #172b4d;
+  background-color: #f7f9fc;
+  border: 1px solid #d8e1ed;
+  border-radius: 11px;
+  outline: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.investment-form input[type="number"]:focus {
+  border-color: #3978d4;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(57, 120, 212, 0.14);
+}
+
+.investment-form .form-actions {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.investment-form button {
+  min-height: 46px;
+  padding: 0 20px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  border-radius: 11px;
+  cursor: pointer;
+  border: none;
+  transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.investment-form .submit-button {
+  background-color: #2867c7;
+  color: #ffffff;
+  box-shadow: 0 5px 12px rgba(40, 103, 199, 0.2);
+}
+
+.investment-form .submit-button:hover {
+  background-color: #1f56aa;
+  box-shadow: 0 7px 16px rgba(40, 103, 199, 0.25);
+  transform: translateY(-1px);
+}
+
+.investment-form .reset-button {
+  background-color: #eef2f7;
+  color: #50627b;
+}
+
+.investment-form .reset-button:hover {
+  background-color: #e2e9f2;
+  color: #263a57;
+}
+
+.investment-form button:focus-visible {
+  outline: 3px solid rgba(57, 120, 212, 0.35);
+  outline-offset: 3px;
+}
+
+@media (max-width: 640px) {
+  .investment-form .form-control {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .investment-form .form-actions {
+    margin-top: 22px;
+  }
+}
+
+@media (max-width: 380px) {
+  .investment-form .form-actions {
+    flex-direction: column;
+  }
+
+  .investment-form button {
+    width: 100%;
+  }
+}

@@ -1,0 +1,56 @@
+.my-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  box-sizing: border-box;
+  min-height: 160px;
+  padding: 30px clamp(24px, 5vw, 42px);
+  overflow: hidden;
+  border: 1px solid #1e4071;
+  border-radius: 22px;
+  background:
+    radial-gradient(ellipse at 86% 20%, rgba(116, 171, 255, 0.2), transparent 35%),
+    linear-gradient(120deg, #102746 0%, #173c70 100%);
+  box-shadow: 0 16px 36px rgba(22, 52, 94, 0.16);
+}
+
+.my-header .logo {
+  flex: 0 0 auto;
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  padding: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.1);
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.12));
+}
+
+.my-header h1 {
+  margin: 0;
+  color: #ffffff;
+  font-size: clamp(24px, 3.5vw, 34px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+@media (max-width: 640px) {
+  .my-header {
+    flex-direction: column-reverse;
+    justify-content: center;
+    min-height: auto;
+    padding: 25px 20px;
+    text-align: center;
+  }
+
+  .my-header .logo {
+    width: 58px;
+    height: 58px;
+  }
+
+  .my-header h1 {
+    font-size: clamp(22px, 6vw, 28px);
+  }
+}

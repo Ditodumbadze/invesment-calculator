@@ -1,59 +1,92 @@
-# InvesmentCalculator
+# საინვესტიციო კალკულატორი
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.6.
+ქართულენოვანი Angular ვებაპლიკაცია, რომელიც მომხმარებელს ეხმარება შეაფასოს, როგორ შეიძლება შეიცვალოს ინვესტიციის ღირებულება დროთა განმავლობაში. საწყისი თანხის, წლიური შენატანის, მოსალოდნელი უკუგებისა და ვადის მითითების შემდეგ აპლიკაცია ითვლის პროგნოზს თითოეული წლისთვის და შედეგებს ცხრილში აჩვენებს.
 
-## Development server
+პროექტი აერთიანებს ფორმიდან მონაცემების მიღებას, TypeScript-ით გამოთვლის ლოგიკას, Angular-ის სიგნალებით მდგომარეობის მართვასა და შედეგების ცალკე კომპონენტში წარმოდგენას. გამოთვლები სრულდება ბრაუზერში; სერვერი ან მონაცემთა ბაზა საჭირო არ არის.
 
-To start a local development server, run:
+## შესაძლებლობები
 
-```bash
-ng serve
+- საწყისი ინვესტიციის ოდენობის მითითება
+- ყოველწლიური დამატებითი შენატანის მითითება
+- მოსალოდნელი წლიური უკუგების პროცენტისა და ინვესტირების ვადის მითითება
+- ფორმის საწყისი მნიშვნელობები: 0 საწყისი ინვესტიცია, 0 წლიური შენატანი, 5% უკუგება და 10 წელი
+- წლიური პროგნოზის ნახვა, მათ შორის:
+  - წლის ბოლოს სავარაუდო საინვესტიციო ღირებულება
+  - კონკრეტულ წელს მიღებული სარგებელი
+  - ჯამურად მიღებული სარგებელი
+  - ჯამურად შეტანილი თანხა
+- თანხების ჩვენება აშშ დოლარში (USD)
+- ქართულენოვანი მომხმარებლის ინტერფეისი
+
+## როგორ მუშაობს გამოთვლა
+
+აპლიკაცია თითოეულ წელს ცალ-ცალკე ითვლის. უკუგება ერიცხება წლის დასაწყისში არსებულ საინვესტიციო ღირებულებას, ხოლო წლიური შენატანი წლის ბოლოს ემატება:
+
+```text
+წლიური სარგებელი = წლის დასაწყისის ღირებულება × (მოსალოდნელი უკუგება / 100)
+წლის ბოლოს ღირებულება = წლის დასაწყისის ღირებულება + წლიური სარგებელი + წლიური შენატანი
+ჯამურად შეტანილი თანხა = საწყისი ინვესტიცია + (წლიური შენატანი × გასული წლები)
+ჯამური სარგებელი = წლის ბოლოს ღირებულება - ჯამურად შეტანილი თანხა
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+ეს არის პროგნოზი და არა გარანტირებული შედეგი. მოდელი იყენებს უცვლელ წლიურ უკუგებას; არ ითვალისწინებს გადასახადებს, საკომისიოებსა და ინფლაციას და არ წარმოადგენს ფინანსურ რჩევას.
 
-## Code scaffolding
+## გამოყენებული ტექნოლოგიები
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- **Angular 22** — აპლიკაციის კომპონენტური სტრუქტურა და UI
+- **TypeScript 6** — ტიპიზებული მონაცემები და გამოთვლის ლოგიკა
+- **Angular Forms** — მომხმარებლის მონაცემების მიღება
+- **Angular Signals** — გამოთვლილი შედეგების მდგომარეობის მართვა
+- **Tailwind CSS 4** — სტილების ხელსაწყოები, პროექტის CSS კონფიგურაციით
+- **Vitest** — ტესტების გაშვების გარემო, Angular CLI-ის მეშვეობით
 
-```bash
-ng generate component component-name
+## კოდის სტრუქტურა
+
+```text
+src/
+└── app/
+    ├── app.ts                         # აპლიკაციის კომპონენტები და პროგნოზის გამოთვლა
+    └── invesment-calculator/
+        ├── header/                    # სათაურის კომპონენტი
+        ├── user-inputs/               # შეყვანის ფორმა
+        └── investment-results/        # წლიური შედეგების ცხრილი
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+ფორმის კომპონენტი იღებს მნიშვნელობებს და აგზავნის ტიპიზებულ მონაცემებს მთავარ კომპონენტთან. მთავარი კომპონენტი ითვლის ყოველწლიურ შედეგებს, ხოლო შედეგების კომპონენტი მათ ცხრილის სახით აჩვენებს.
+
+## ლოკალურად გაშვება
+
+საჭიროა [Node.js](https://nodejs.org/) და npm.
+
+1. ჩამოტვირთეთ ან დააკლონეთ რეპოზიტორია.
+2. პროექტის საქაღალდეში დააინსტალირეთ დამოკიდებულებები:
+
+   ```bash
+   npm install
+   ```
+
+3. გაუშვით განვითარების სერვერი:
+
+   ```bash
+   npm start
+   ```
+
+4. გახსენით [http://localhost:4200](http://localhost:4200).
+
+## Build და ტესტები
+
+Production build-ის შესაქმნელად:
 
 ```bash
-ng generate --help
+npm run build
 ```
 
-## Building
-
-To build the project run:
+ტესტების გასაშვებად:
 
 ```bash
-ng build
+npm test
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## პროექტის მიზანი
 
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+პროექტი აჩვენებს Angular-ის კომპონენტებით UI-ის ორგანიზებას, ფორმის მონაცემების დამუშავებას, ტიპიზებული მონაცემების გადაცემას კომპონენტებს შორის და ყოველწლიური ფინანსური პროგნოზის გამოთვლას. ის შეიძლება გამოყენებულ იქნას როგორც მცირე საინვესტიციო სიმულატორი და როგორც Angular/TypeScript სასწავლო ან პორტფოლიო პროექტი.
